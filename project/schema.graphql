@@ -1,0 +1,56 @@
+type Chat {
+  id: uuid!
+  created_at: timestamptz!
+  updated_at: timestamptz!
+  messages: [Message!]!
+}
+
+type Message {
+  id: uuid!
+  chat_id: uuid!
+  role: String!
+  content: String!
+  created_at: timestamptz!
+  chat: Chat!
+}
+
+type Query {
+  chats: [Chat!]!
+  messages(where: MessageWhereInput, order_by: [MessageOrderByInput!]): [Message!]!
+}
+
+type Mutation {
+  insert_chats_one(object: ChatInsertInput!): Chat
+  insert_messages_one(object: MessageInsertInput!): Message
+}
+
+type Subscription {
+  messages(where: MessageWhereInput, order_by: [MessageOrderByInput!]): [Message!]!
+}
+
+input ChatInsertInput {
+  id: uuid
+}
+
+input MessageInsertInput {
+  chat_id: uuid!
+  role: String!
+  content: String!
+}
+
+input MessageWhereInput {
+  chat_id: uuid_comparison_exp
+}
+
+input MessageOrderByInput {
+  created_at: order_by
+}
+
+input uuid_comparison_exp {
+  _eq: uuid
+}
+
+enum order_by {
+  asc
+  desc
+}

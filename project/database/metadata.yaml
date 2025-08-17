@@ -1,0 +1,76 @@
+# Hasura Metadata Configuration
+# Import this in your Nhost Hasura console
+
+version: 3
+sources:
+  - name: default
+    kind: postgres
+    tables:
+      - table:
+          schema: public
+          name: chats
+        array_relationships:
+          - name: messages
+            using:
+              foreign_key_constraint_on:
+                column: chat_id
+                table:
+                  schema: public
+                  name: messages
+        select_permissions:
+          - role: user
+            permission:
+              columns:
+                - id
+                - created_at
+                - updated_at
+              filter: {}
+              allow_aggregations: true
+        insert_permissions:
+          - role: user
+            permission:
+              check: {}
+              columns:
+                - id
+                - created_at
+                - updated_at
+        update_permissions: []
+        delete_permissions: []
+        
+      - table:
+          schema: public
+          name: messages
+        object_relationships:
+          - name: chat
+            using:
+              foreign_key_constraint_on: chat_id
+        select_permissions:
+          - role: user
+            permission:
+              columns:
+                - id
+                - chat_id
+                - role
+                - content
+                - created_at
+              filter: {}
+              allow_aggregations: true
+        insert_permissions:
+          - role: user
+            permission:
+              check: {}
+              columns:
+                - chat_id
+                - role
+                - content
+                - created_at
+        update_permissions: []
+        delete_permissions: []
+
+actions: []
+cron_triggers: []
+custom_types:
+  enums: []
+  input_objects: []
+  objects: []
+  scalars: []
